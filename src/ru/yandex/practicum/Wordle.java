@@ -8,6 +8,7 @@ import ru.yandex.practicum.Exceptions.WordNotFoundInDictionary;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /*
@@ -25,52 +26,64 @@ public class Wordle {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         try {
-            WordleGame game = new WordleGame("words_ru.txt", 5);
+            WordleGame game = new WordleGame("words_ru.txt", 6);
             System.out.println("Загадано слово, количество букв в слове: 5. У вас есть " + game.getSteps() + " попыток");
             int command;
+            String input;
             while (true) {
                 System.out.println("Введите команду");
                 System.out.println("1 - Ввести слово:");
                 System.out.println("2 - Получить подсказку");
                 System.out.println("3 - Завершить программу");
-                command = scanner.nextInt();
-                switch (command) {
-                    case 1:
-                        System.out.println("Введите слово:");
-                        String answer = scanner.next();
-                        try {
-                            boolean isGuessRight = game.isGuessRight(answer);
-                            if (isGuessRight) {
-                                System.out.println("Вы победили! Правильное слово: " + answer);
-                                return;
-                            } else {
-                                System.out.println(game.getSymbolsForAnswer(answer));
-                            }
-                        } catch (WordNotFoundInDictionary exception) {
-                            log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
-                            log.write("\n");
-                            log.flush();
-                            System.out.println(exception.getMessage());
-                        }
-                        break;
-                    case 2:
-                        try {
-                            game.setHint();
-                            System.out.println(game.getHint());
-                        } catch (NoHintException | NoAnswersException exception) {
-                            log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
-                            log.write("\n");
-                            log.flush();
-                            System.out.println(exception.getMessage());
-                        }
-                        break;
-                    case 3:
-                        System.out.println("Программа завершена!");
-                        return;
-                    default:
-                        System.out.println("Неверный ввод!");
+                input = scanner.next();
+                try {
+                    Integer.parseInt(input);
+                } catch (NumberFormatException exception) {
+                    System.out.println("Неверный ввод!");
+                    log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
+                    log.write("\n");
+                    log.flush();
+                    continue;
                 }
+                command = Integer.parseInt(input);
+                    switch (command) {
+                        case 1:
+                            System.out.println("Введите слово:");
+                            String answer = scanner.next();
+                            try {
+                                boolean isGuessRight = game.isGuessRight(answer);
+                                if (isGuessRight) {
+                                    System.out.println("Вы победили! Правильное слово: " + answer);
+                                    return;
+                                } else {
+                                    System.out.println(game.getSymbolsForAnswer(answer));
+                                }
+                            } catch (WordNotFoundInDictionary exception) {
+                                log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
+                                log.write("\n");
+                                log.flush();
+                                System.out.println(exception.getMessage());
+                            }
+                            break;
+                        case 2:
+                            try {
+                                game.setHint();
+                                System.out.println(game.getHint());
+                            } catch (NoHintException | NoAnswersException exception) {
+                                log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
+                                log.write("\n");
+                                log.flush();
+                                System.out.println(exception.getMessage());
+                            }
+                            break;
+                        case 3:
+                            System.out.println("Программа завершена!");
+                            return;
+                        default:
+                            System.out.println("Неверный ввод!");
+                    }
             }
+
         } catch (IOException exception) {
             log.write(exception.getMessage() + ": " + Arrays.toString(exception.getStackTrace()));
             log.write("\n");

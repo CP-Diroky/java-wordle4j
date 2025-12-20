@@ -140,7 +140,7 @@ public class WordleGame {
                     countOfEquals++;
                 }
             }
-            if (countOfEquals == symbolsForEachAnswer.size()) {
+            if (countOfEquals == symbolsForEachAnswer.size() && !list.get(i).equals(secretWord)) {
                 hint = list.get(i);
                 return;
             }

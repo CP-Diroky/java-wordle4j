@@ -1,9 +1,7 @@
 package ru.yandex.practicum;
 
-import java.io.BufferedReader;
-import java.io.IOException;
+
 import java.io.PrintWriter;
-import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,27 +16,25 @@ public class WordleDictionary {
     private PrintWriter log = Wordle.getLog();
 
 
-    public List<String> fillDictionary(Reader file) throws IOException {
+    public List<String> sortDictionary(List<String> unsortedDictionary) {
         words = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(file)) {
-            while (reader.ready()) {
-                StringBuilder word = new StringBuilder(reader.readLine().toLowerCase());
-                if (word.length() != 5) {
-                    continue;
-                }
-                if (!words.contains(word.toString())) {
-                    for (int i = 0; i < word.length(); i++) {
-                        if (word.charAt(i) == 'ё') {
-                            word.replace(i, i + 1, "e");
-                        }
-                    }
-                    words.add(word.toString());
-                }
+        for (int i = 0; i < unsortedDictionary.size(); i++) {
+            if (unsortedDictionary.get(i).length() != 5) {
+                continue;
             }
-            log.write("Словарь создан!");
-            log.write("\n");
-            log.flush();
+            if (!words.contains(unsortedDictionary.get(i))) {
+                StringBuilder builder = new StringBuilder(unsortedDictionary.get(i));
+                for (int j = 0; j < builder.length(); j++) {
+                    if (builder.charAt(j) == 'ё') {
+                        builder.replace(j, j + 1, "e");
+                    }
+                }
+                words.add(builder.toString());
+            }
         }
+        log.write("Словарь создан!");
+        log.write("\n");
+        log.flush();
         return words;
     }
 
@@ -46,3 +42,4 @@ public class WordleDictionary {
         return words;
     }
 }
+
